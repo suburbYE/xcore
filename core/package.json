@@ -1,0 +1,14 @@
+{
+  "name": "xcore",
+  "version": "1.0.0",
+  "private": true,
+  "description": "X-Core reverse-engineering runtime - web analysis modules",
+  "scripts": {
+    "jsvm": "node modules/web/jsvm_analyzer.js",
+    "wasm": "node modules/web/wasm_analyzer.js",
+    "web": "node modules/web/pipeline_web.js"
+  },
+  "dependencies": {
+    "adm-zip": "^0.6.0"
+  }
+}

@@ -1,38 +1,45 @@
 :: X-Core build script (MSVC). The version lives in ..\VERSION and is projected
-:: into src\version.h by scripts\sync_version.py; never write a version literal
-:: into a source file or the --json output will drift from the banner again.
+:: into <engine_src>\version.h by core\scripts\sync_version.py; never write a
+:: version literal into a source file or the --json output will drift from the
+:: banner again. Every path below is resolved from xcore.json (docs/layout.md):
+:: renaming a root does not require touching this script.
 @echo off
 setlocal
+cd /d "%~dp0"
 call "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat" >nul 2>&1
 
-echo [0/2] Syncing version from VERSION...
-python "%~dp0scripts\sync_version.py"
+echo [0/3] Syncing version from VERSION...
+python "%~dp0core\scripts\sync_version.py"
 if %errorlevel% neq 0 goto fail
 
-set CFLAGS=/std:c++17 /EHsc /O2 /I src /DXCORE_NO_MAIN
+for /f "usebackq delims=" %%p in (`python "%~dp0core\scripts\resolve_path.py" engine_src`) do set "ENGINE_SRC=%%p"
+for /f "usebackq delims=" %%p in (`python "%~dp0core\scripts\resolve_path.py" engine`) do set "ENGINE=%%p"
+for /f "usebackq delims=" %%p in (`python "%~dp0core\scripts\resolve_path.py" cache obj`) do set "OBJDIR=%%p"
+if not defined ENGINE_SRC goto fail
+if not defined ENGINE goto fail
+if not defined OBJDIR goto fail
+
+set CFLAGS=/std:c++17 /EHsc /O2 /I "%ENGINE_SRC%" /DXCORE_NO_MAIN
 set SQLITE_FLAGS=/DSQLITE_OMIT_DEPRECATED /DSQLITE_THREADSAFE=1 /DSQLITE_OMIT_LOAD_EXTENSION /DSQLITE_OMIT_JSON
-:: Keep intermediate .obj files out of the repo root.
-set OBJDIR=cache\obj
 
-if not exist %OBJDIR% mkdir %OBJDIR%
+if not exist "%OBJDIR%" mkdir "%OBJDIR%"
+if not exist "%ENGINE_SRC%" goto fail
 
-echo [1/2] Building xcore.exe (unified)...
-cl %CFLAGS% %SQLITE_FLAGS% /Fo:%OBJDIR%\ /Fe:xcore.exe src\main.cpp src\xcore.cpp src\llm_client.cpp src\case_db.cpp src\sqlite3.c /link bcrypt.lib
+echo [1/3] Building %ENGINE% (deterministic, no network)...
+cl %CFLAGS% %SQLITE_FLAGS% /Fo"%OBJDIR%/" /Fe"%ENGINE%" "%ENGINE_SRC%/main.cpp" "%ENGINE_SRC%/xcore.cpp" "%ENGINE_SRC%/case_db.cpp" "%ENGINE_SRC%/sqlite3.c" /link bcrypt.lib
 if %errorlevel% neq 0 goto fail
 
-echo [2/2] Building tools\classify.exe (legacy)...
-:: classify.cpp was removed from the repo in v0.13.0 (5a20cef). Skip when absent,
-:: otherwise every build ends in [FAIL] and hides the real result.
-if not exist tools\classify.cpp (
-  echo   [SKIP] tools\classify.cpp not in repo - legacy target disabled.
-  goto ok
-)
-cl %CFLAGS% %SQLITE_FLAGS% /Fo:%OBJDIR%\ /Fe:tools\classify.exe src\xcore.cpp src\llm_client.cpp src\case_db.cpp src\sqlite3.c tools\classify.cpp /link bcrypt.lib
+echo [2/3] Writing the machine contract from --manifest...
+python "%~dp0core\scripts\gen_engine_contract.py"
+if %errorlevel% neq 0 goto fail
+
+echo [3/3] Contract check...
+python "%~dp0core\scripts\gen_engine_contract.py" --check
 if %errorlevel% neq 0 goto fail
 
 :ok
 echo.
-echo [OK] All targets built.
+echo [OK] Engine built: %ENGINE% (+ contracts\engine-cli.json)
 goto end
 
 :fail

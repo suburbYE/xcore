@@ -1,0 +1,46 @@
+{
+  "_comment": "Single source of truth for the on-disk layout. Every component (Python, Rust launcher, Node modules, build scripts) reads this file instead of spelling paths out. Paths are relative to the directory containing this file. Move a folder, edit its path here once.",
+  "layout": 1,
+  "roots": {
+    "core": "core",
+    "studio": "studio",
+    "memory": "memory",
+    "sandbox": "sandbox"
+  },
+  "paths": {
+    "engine": "core/engine/xcore.exe",
+    "rules": "core/rules/rules.json",
+    "contracts": "contracts",
+    "fingerprints": "core/rules/fingerprints",
+    "modules": "core/modules",
+    "agent": "core/agent",
+    "knowledge": "memory/knowledge",
+    "cases": "memory/cases.db",
+    "state": "memory/state",
+    "sessions": "memory/sessions",
+    "workbench": "memory/workbench",
+    "reports": "memory/reports",
+    "cloud": "memory/cloud.json",
+    "temp": "sandbox/var/temp",
+    "cache": "sandbox/var/cache",
+    "output": "sandbox/var/output",
+    "docs": "docs",
+    "llama_runtime": "sandbox/toolchains/llama-cpp",
+    "llama_model": "sandbox/models/qwen2.5-3b-q4.gguf",
+    "engine_src": "core/engine/src"
+  },
+  "server": {
+    "port": 8787
+  },
+  "python": {
+    "moduleRoot": "core/agent",
+    "serverModule": "xchat.server"
+  },
+  "llm": {
+    "host": "127.0.0.1",
+    "port": 8080,
+    "alias": "qwen2.5:3b",
+    "ctx": 8192,
+    "gpu_layers": 99
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "xcore-deobfuscator",
+  "version": "1.0.0",
+  "kind": "node",
+  "description": "JS control-flow deobfuscation pipeline",
+  "entrypoints": {
+    "instrument": "instrument.js",
+    "runner": "runner.js",
+    "flatten": "flatten.js",
+    "emitter": "emitter.js",
+    "scorer": "scorer.js",
+    "prep": "prep.js",
+    "autoheal": "autoheal.js"
+  },
+  "invoked_by": "engine deobfuscate / scripts",
+  "io": {
+    "stdout": "pipeline status text",
+    "files": "output directory"
+  }
+}

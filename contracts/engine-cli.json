@@ -1,0 +1,217 @@
+{
+  "commands": [
+    {
+      "args": [
+        {
+          "about": "target binary",
+          "name": "file",
+          "required": true
+        },
+        {
+          "about": "rules.json path",
+          "name": "rules",
+          "required": true
+        },
+        {
+          "about": "L2 fingerprint directory override",
+          "name": "--fingerprints-dir",
+          "required": false
+        }
+      ],
+      "name": "scan",
+      "output_keys": [
+        "tool",
+        "version",
+        "file",
+        "result"
+      ],
+      "stdin": "none",
+      "stdout": "scan-document",
+      "usage": "xcore scan <file> <rules.json> [--fingerprints-dir <dir>]"
+    },
+    {
+      "args": [
+        {
+          "about": "rules.json path",
+          "name": "rules",
+          "required": true
+        },
+        {
+          "about": "L2 fingerprint directory override",
+          "name": "--fingerprints-dir",
+          "required": false
+        }
+      ],
+      "name": "pipe",
+      "output_keys": [
+        "file",
+        "size",
+        "rules_evaluated",
+        "matches"
+      ],
+      "stdin": "raw-bytes",
+      "stdout": "scan-result",
+      "usage": "xcore pipe <rules.json> [--fingerprints-dir <dir>]"
+    },
+    {
+      "args": [
+        {
+          "about": "stats reads; upsert writes a verified case",
+          "name": "stats|upsert",
+          "required": true
+        },
+        {
+          "about": "case database path (default memory/cases.db)",
+          "name": "--db",
+          "required": false
+        }
+      ],
+      "name": "db",
+      "output_keys": [
+        "stored",
+        "file_hash",
+        "total_cases",
+        "evidence_confidence",
+        "confidence_source"
+      ],
+      "stdin": "stats: none; upsert: one JSON case document",
+      "stdout": "json",
+      "subcommands": [
+        "stats",
+        "upsert"
+      ],
+      "upsert_requires": "evidence.ledger_id from a verify.gate(record=true) run",
+      "usage": "xcore db stats [--db <path>] | xcore db upsert [--db <path>] < case.json"
+    },
+    {
+      "args": [
+        {
+          "about": "obfuscated JavaScript file",
+          "name": "target",
+          "required": true
+        },
+        {
+          "about": "output directory",
+          "name": "--output",
+          "required": false
+        },
+        {
+          "about": "entry expression, e.g. window.ParamsSign.sign",
+          "name": "--entry",
+          "required": false
+        },
+        {
+          "about": "run equivalence verification",
+          "name": "--verify",
+          "required": false
+        }
+      ],
+      "name": "deobfuscate",
+      "stdin": "none",
+      "stdout": "text",
+      "usage": "xcore deobfuscate <target.js> [--output <dir>] [--entry <fn>] [--verify]"
+    },
+    {
+      "args": [
+        {
+          "about": "original JavaScript",
+          "name": "original",
+          "required": true
+        },
+        {
+          "about": "flattened JavaScript",
+          "name": "flattened",
+          "required": true
+        },
+        {
+          "about": "emit JSON",
+          "name": "--json",
+          "required": false
+        }
+      ],
+      "name": "verify",
+      "stdin": "none",
+      "stdout": "text-or-json",
+      "usage": "xcore verify <original.js> <flattened.js> [--json]"
+    },
+    {
+      "args": [
+        {
+          "about": "APK shell classification",
+          "name": "--apk",
+          "required": false
+        },
+        {
+          "about": "native target scan",
+          "name": "--so",
+          "required": false
+        },
+        {
+          "about": "APK mode: passive|active",
+          "name": "--mode",
+          "required": false
+        },
+        {
+          "about": "fingerprint directory override",
+          "name": "--fingerprints-dir",
+          "required": false
+        },
+        {
+          "about": "emit one JSON document",
+          "name": "--json",
+          "required": false
+        },
+        {
+          "about": "output directory",
+          "name": "--output",
+          "required": false
+        },
+        {
+          "about": "full APK analysis",
+          "name": "--full",
+          "required": false
+        },
+        {
+          "about": "scan at most N bytes (0 = all)",
+          "name": "--max-scan-size",
+          "required": false
+        },
+        {
+          "about": "scan.json -> Frida probe",
+          "name": "--generate-probe",
+          "required": false
+        },
+        {
+          "about": "probe output path",
+          "name": "--out",
+          "required": false
+        },
+        {
+          "about": "spawn the generated probe",
+          "name": "--spawn",
+          "required": false
+        },
+        {
+          "about": "4a->4b->4c full pipeline",
+          "name": "--pipeline",
+          "required": false
+        }
+      ],
+      "name": "native",
+      "stdin": "none",
+      "stdout": "text-or-json",
+      "usage": "xcore native --apk <path> | --so <path> | --generate-probe <scan.json> | --pipeline <apk>"
+    }
+  ],
+  "contract": "contracts/engine-cli.json",
+  "exit_codes": {
+    "0": "annotate",
+    "1": "clean",
+    "2": "unknown",
+    "3": "error"
+  },
+  "schema": 1,
+  "stdout_rule": "scan/pipe: exactly one JSON document, nothing else; progress on stderr",
+  "tool": "xcore",
+  "version": "1.0.0"
+}

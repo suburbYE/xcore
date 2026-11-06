@@ -1,0 +1,7 @@
+{
+  "_comment": "sh.run 命令策略。allow / prompt / deny 按可执行文件名匹配；deny 优先，prompt 在没有审批通道时等于拒绝。writable_roots 用于在工作台之外增加可写目录。",
+  "allow": [],
+  "prompt": [],
+  "deny": [],
+  "writable_roots": []
+}

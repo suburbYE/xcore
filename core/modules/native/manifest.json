@@ -1,0 +1,17 @@
+{
+  "name": "xcore-native",
+  "version": "1.0.0",
+  "kind": "node",
+  "description": "APK shell classification, native target scan, Frida probe",
+  "entrypoints": {
+    "shell": "shell_classifier.js",
+    "scan": "target_scanner.js",
+    "pipeline": "pipeline_native.js",
+    "probe": "probe_generator.js"
+  },
+  "invoked_by": "xchat.kernel.providers.native / engine native",
+  "io": {
+    "stdout": "one JSON document",
+    "progress": "stderr"
+  }
+}

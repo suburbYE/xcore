@@ -1,39 +1,31 @@
-# 构建产物
+# build output
 *.exe
 *.obj
 *.pdb
 *.ilk
-build/
-out/
+core/engine/xcore.exe
+core/tests/*.wasm
+core/tests/*.bin
+core/tests/*.dump
 
-# 数据资产（公开仓库一律不含）
-tools/*.db
-tools/*.db-wal
-tools/*.db-shm
-tools/*.db.*
-tools/*.sqlite
-knowledge/
-knowledge_quarantine_*/
-cache/
-reports/
-sandbox/
-state/
-sessions/
-test_samples/
-
-# 凭证与会话
+# runtime data: never in the public tree
+/memory/
+/sandbox/
+/studio/
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
 cloud.json
-.xchat_session.json
-xchat/*.key
-*.pem
-.env
+SNAPSHOT-*.json
 
-# 依赖与中间产物
+# credentials
+.env
+*.key
+*.pem
+
+# dependencies / caches
 node_modules/
 __pycache__/
 *.pyc
-
-# 测试样本
-tests/*.wasm
-tests/*.bin
-tests/*.dump
+contracts/assets.json
