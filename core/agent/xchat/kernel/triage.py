@@ -11,8 +11,8 @@ re-derives the interesting part; with it the agent receives three lists:
 
 `undecided` carrying the reason is the load-bearing part. "18 of 986 failed" is
 a fact; "18 failed and all of them have P outside the .upx0 segment" is a
-hypothesis handed over ready to test. The 9649-to-16 collapse on the mhypbase
-work is the same idea: the engine reduces the space, the model works the
+hypothesis handed over ready to test. The 9649-to-16 collapse on a real
+investigation is the same idea: the engine reduces the space, the model works the
 remainder.
 
 Implemented as a **view over existing results**, not as a change to every

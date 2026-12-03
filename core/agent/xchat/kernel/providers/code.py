@@ -3,7 +3,7 @@ Capability provider: code mode — one round-trip, N capability calls.
 
 The problem: an investigation needs hundreds of iterations of "run experiment,
 compare against ground truth, look at the failures", and each iteration as a
-separate model turn costs a full round-trip. The mhypbase work took 98 scripts;
+separate model turn costs a full round-trip. One real investigation took 98 scripts;
 98 turns of context is both slow and expensive.
 
 Codex's answer is `exec` + `wait`: the model writes source that calls other

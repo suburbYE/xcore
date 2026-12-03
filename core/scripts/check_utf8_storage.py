@@ -1,6 +1,6 @@
 ﻿"""Is the mojibake in the console, or in the data?
 
-A conversation title containing Chinese showed up as `mhypbase???ص?` in a
+A conversation title containing Chinese showed up as mojibake in a
 PowerShell dump. Those two explanations have very different consequences: a
 console codepage problem is cosmetic and always has been, while a title stored
 as mangled bytes means every Chinese message is being corrupted on the way into

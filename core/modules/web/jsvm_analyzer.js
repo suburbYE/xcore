@@ -7,14 +7,13 @@
  *   node jsvm_analyzer.js --file <path.html|js> [--json] [--strings] [--key <n>] [--out <dir>]
  *   node jsvm_analyzer.js --dir <dir> [--json]
  *
- * 背景：抖音 web 端 byted_acrawler 的 __ac_signature 由字节码类 JSVM 运行时
- * （全局 _$jsvmprt）内联 hex 字节码解释执行。本模块把该运行时的静态拆解
- * 固化为工具链能力（对齐 wasm_analyzer 思路）：
+ * 背景：一类风控签名由字节码类 JSVM 运行时（全局 _$jsvmprt）内联 hex 字节码
+ * 解释执行。本模块把该运行时的静态拆解固化为工具链能力（对齐 wasm_analyzer 思路）：
  *   1. 定位：HTML/JS 中提取 _$jsvmprt 运行时与内联 hex 字节码
  *   2. 校验：魔数 HNOJ@?RC（JSVM 运行时身份证）
- *   3. XOR key 自动探测：0-255 全扫描 + 最长可打印段打分（样本命中 key=2）
+ *   3. XOR key 自动探测：0-255 全扫描 + 最长可打印段打分
  *   4. 字符串表还原：XOR 后按可打印流分段输出常量池
- *   5. 算法链识别：sdbm / xxtea / 自定义 base64 表 / byted_acrawler 等特征
+ *   5. 算法链识别：sdbm / xxtea / 自定义 base64 表等特征
  *   输出：统一 JSON 报告 + 字符串表
  */
 
@@ -28,10 +27,8 @@ const JSVM_MAGIC_HEX = Buffer.from(JSVM_MAGIC, "ascii").toString("hex").toLowerC
 
 // 已知算法/框架特征（字符串表命中）
 const ALGO_HINTS = [
-  { name: "byted_acrawler", patterns: ["byted_acrawler"] },
   { name: "sdbm", patterns: ["sdbm", "sdbm_stable"] },
   { name: "xxtea", patterns: ["xxtea", "xtea"] },
-  { name: "custom_base64", patterns: ["Dkdpgh4ZKsQB80"] },
   { name: "md5", patterns: ["md5"] },
   { name: "randomString", patterns: ["randomString"] },
 ];
@@ -87,7 +84,6 @@ function hexToBuf(hex) {
 const KEY_VERIFY_WORDS = [
   "object", "undefined", "function", "number", "string", "boolean",
   "window", "document", "Array", "JSON", "Math", "length", "return",
-  "byted_acrawler", "Dkdpgh4",
 ];
 
 /** 用特征词典给候选 key 打分（命中数） */
@@ -189,8 +185,8 @@ function detectFingerprint(strings) {
 }
 
 /**
- * 通用 JSVMP 探针（模式 B）：检测 webpack 内嵌式自研虚拟机（知乎 x-zse-96 型）。
- * 与抖音 _$jsvmprt（hex 字节码 + magic）不同，知乎的虚拟机是：
+ * 通用 JSVMP 探针（模式 B）：检测 webpack 内嵌式自研虚拟机（switch 调度型）。
+ * 与 hex 字节码型 JSVM（magic + XOR key）不同，该类虚拟机是：
  *   - 解释器入口形如 `X.prototype.O=function(A,C,s){...}`（O 即执行函数）
  *   - 巨型 switch 调度：`case N:this.T=this.T*k+c` / `this.T+=...`（T 为程序计数器）
  *   - 调用点 `.O(G,V,D)`（输入 / 字节码 / 输出 三参）

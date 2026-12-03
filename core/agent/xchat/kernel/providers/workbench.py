@@ -654,7 +654,7 @@ async def verify_mutate(params: dict, ctx: InvokeContext):
     That is necessary and not sufficient: a harness drifts. Someone loosens a
     threshold, a comparison becomes unconditional, a loop stops covering the
     interesting cases — and the check goes on passing, now proving nothing. The
-    mhypbase episode is the worked example: the formula was right and the
+    real episode is the worked example: the formula was right and the
     *ruler* was wrong, and 18 failures were the only thing that revealed it.
 
     So each named mutation is applied to the harness, the check is run, and it

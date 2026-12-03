@@ -4,8 +4,8 @@
  * Phase 4b 辅助模块
  *
  * 用途：识别目标 so/dll 是否静态链入 OpenSSL libcrypto（含 BoringSSL 变体区分）。
- * 背景：zmd(EndfieldBase.dll) / ark(ArknightsBase.dll) 因静态链入 OpenSSL 3.1.4
- *       libcrypto，被 xcore 误判为天美 VMP/TPShell64 壳同源 / 自研安全 SDK。
+ * 背景：部分商业保护模块因静态链入 OpenSSL libcrypto，会被误判为自研安全 SDK
+ *       或商业壳同源。
  *       本模块负责把这些特征归因到 OpenSSL，供 target_scanner 降权。
  *
  * 特征分级：

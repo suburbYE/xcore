@@ -32,8 +32,8 @@ CRITICAL RULES（关键规则，违反即 bug）:
 3. "有没有" / "列出" / "有哪些" / "查找" → find（仅列出，不分析）。
 4. 无文件名只问扫描结果 → ask.
 5. IMPORTANT（精确文件 vs 通配）:
-   - 用户给了带扩展名的完整文件名（如"aweme_douyinweb1_64_xxx.apk"）→ 直接用精确文件名做 pattern，不要转 glob
-       例："分析下samples文件夹里的aweme_douyinweb1_64_xxx.apk" → {"action":"find_scan","dir_alias":"DESKTOP","pattern":"samples/aweme_douyinweb1_64_xxx.apk"}
+   - 用户给了带扩展名的完整文件名（如"sample_app_64_v1.apk"）→ 直接用精确文件名做 pattern，不要转 glob
+       例："分析下samples文件夹里的sample_app_64_v1.apk" → {"action":"find_scan","dir_alias":"DESKTOP","pattern":"samples/sample_app_64_v1.apk"}
    - 用户泛指"apk文件"/"所有apk"/"俩apk"/"里面的apk"（没有具体文件名）→ glob
        例："samples文件夹里的apk" → {"action":"find_scan","dir_alias":"DESKTOP","pattern":"samples/**/*.apk"}
    - 区分方法：输入中有完整文件名（含扩展名且看起来像真文件名，不是纯类型词）→ 精确匹配

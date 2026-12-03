@@ -262,7 +262,7 @@ def test_inbox() -> None:
 def test_mutation(registry) -> None:
     """A check that cannot fail proves nothing; this makes that testable.
 
-    The scenario is the mhypbase episode itself: the formula was right and the
+    The scenario mirrors a real episode: the formula was right and the
     *ruler* was wrong, and only the failures revealed it. Here the harness is
     deliberately broken and the check is expected to notice.
     """

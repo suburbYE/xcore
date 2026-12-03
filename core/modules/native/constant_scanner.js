@@ -288,7 +288,7 @@ function scanFingerprints(buf, fingerprintsDir) {
     // （Unity IL2CPP 等）中极易被数据区碰巧命中。
     //
     // max_hits 限制的是「同一个 pattern 出现多少次」，但实测证明这个方向是错的：
-    // libxyass_iv 在 HoYoKProtect.sys（米哈游内核驱动）里命中，匹配的是一张 256 字节
+    // 曾有一张递增 IV 表类弱指纹在商业内核驱动里命中，匹配的是一张 256 字节
     // 恒等表（00 01 02…0F + 30 31…3F，相距 0x30）—— 任何做数字格式化的程序都有这张表，
     // 且它天然只出现 1-2 次，永远过不了 max_hits 这道闸。
     //

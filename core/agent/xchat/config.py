@@ -50,7 +50,7 @@ MODULES_DIR = paths.MODULES_DIR
 # Agent 工位：agent 唯一可写的地方。
 # 目标只读、量具（脚本/日志/中间产物）可写——这条边界是结构性的，不是靠自觉：
 # policy.default_policy() 只把这里列为 writable_root，别处一律拒绝写入。
-# 之所以要这么分开：mhypbase 那次改的是 read_rva()（量具），不是靶子字节。
+# 之所以要这么分开：过去改动的对象是 read_rva()（量具），不是靶子字节。
 WORKBENCH_DIR = paths.WORKBENCH_DIR
 
 # 持久状态（用量账本、模型目录覆盖等）——不是缓存，值得备份

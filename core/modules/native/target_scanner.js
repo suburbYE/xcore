@@ -22,7 +22,7 @@ const { probe: probeOpenssl } = require("./openssl_probe.js");
 const SCRIPT_DIR = __dirname;
 
 // ─── OpenSSL 归因集（静态链入 libcrypto 会携带的算法/指纹/模式） ────────────
-// 背景：zmd/ark 曾因静态链入 OpenSSL 3.1.4 libcrypto 被误判为天美 VMP/TPShell64 同源，
+// 背景：部分商业保护模块曾因静态链入 OpenSSL 3.1.4 libcrypto 被误判为商业壳同源，
 //       此处将 OpenSSL 覆盖范围内的特征归因到 openssl_libcrypto 并降权。
 const OPENSSL_ALGO_FAMILIES = new Set(["aes", "sm4", "md5", "sha1", "sha256", "chacha20", "crc32"]);
 const OPENSSL_L4_FINGERPRINTS = new Set(["sm4_fk_ck", "chacha20", "crc32_poly"]); // OpenSSL 3.x 自带 SM4/ChaCha20/CRC32 实现
@@ -237,9 +237,9 @@ function computeVerdict(score, layers) {
   if (score >= 0.15) return "note";
   // Below the attribution threshold. "Found nothing" and "found something we
   // cannot attribute" are different answers and must not collapse into one:
-  // HoYoKProtect.sys scores 0.05 overall while carrying 270 ror_chain_x3 hits
-  // and an aes_mixcols_pattern, and reporting that as `clean` is a silent
-  // false negative — the reader concludes there is nothing there.
+  // A commercial protection driver can score 0.05 overall while carrying
+  // hundreds of ror_chain_x3 hits and an aes_mixcols_pattern; reporting that
+  // as `clean` is a silent false negative — the reader concludes nothing is there.
   return countSignals(layers) > 0 ? "unknown" : "clean";
 }
 

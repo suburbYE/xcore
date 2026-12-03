@@ -75,9 +75,9 @@ def test_policy() -> None:
         decision, _ = pol.check_path(path, access=P.READ)
         check(f"读取被拒: {what}", decision == P.DENY, f"{decision}")
 
-    ok_read, _ = pol.check_path(r"C:\samples\mhypbase.dll", access=P.READ)
+    ok_read, _ = pol.check_path(r"C:\samples\target.dll", access=P.READ)
     check("目标文件可读（只读分析不受限）", ok_read == P.ALLOW, ok_read)
-    no_write, _ = pol.check_path(r"C:\samples\mhypbase.dll", access=P.WRITE)
+    no_write, _ = pol.check_path(r"C:\samples\target.dll", access=P.WRITE)
     check("目标文件不可写（靶子神圣）", no_write == P.DENY, no_write)
     wb_write, _ = pol.check_path(WORKBENCH_DIR / "x.py", access=P.WRITE)
     check("工作台可写", wb_write == P.ALLOW, wb_write)
@@ -188,7 +188,7 @@ def test_usability() -> None:
 
     # But legitimate analysis material must stay readable — over-blocking is
     # its own failure mode.
-    for path in ("C:/samples/mhypbase.dll", "C:/samples/key.pem",
+    for path in ("C:/samples/target.dll", "C:/samples/key.pem",
                  "C:/samples/server.key", "C:/samples/y.so"):
         check(f"分析素材仍可读: {path[:34]}",
               pol.check_path(path, access=P.READ)[0] == P.ALLOW,
